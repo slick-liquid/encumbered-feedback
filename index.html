@@ -51,7 +51,7 @@ textarea:focus,input:focus,button:focus-visible,.drop:focus-within{outline:2px s
 <main>
 <form id="f" novalidate>
 <h1><small>Playtest notes</small>Encumbered</h1>
-<p class="lede">Tell us what happened. Tick everything that fits.</p>
+<p class="lede">Feed my back by ticking everything that applies + writing in as much detail as you can. tysm!!</p>
 
 <section>
 <h2>What's this about? <span class="req">*</span></h2>
@@ -61,12 +61,6 @@ textarea:focus,input:focus,button:focus-visible,.drop:focus-within{outline:2px s
 <div class="kind"><label><input type="checkbox" value="Slow">It ran slowly or stuttered</label><textarea placeholder="Where, and roughly when?"></textarea></div>
 <div class="kind"><label><input type="checkbox" value="Loved">I loved something</label><textarea placeholder="What was it?"></textarea></div>
 <div class="kind"><label><input type="checkbox" value="Idea">I have an idea</label><textarea placeholder="Tell us."></textarea></div>
-</section>
-
-<section>
-<h2>What were you doing just before?</h2>
-<p class="help">Where you were and what you clicked or pressed.</p>
-<textarea id="doing"></textarea>
 </section>
 
 <section>
@@ -83,8 +77,7 @@ textarea:focus,input:focus,button:focus-visible,.drop:focus-within{outline:2px s
 </section>
 
 <section>
-<h2>Your name</h2>
-<p class="help">Leave blank to stay anonymous.</p>
+<h2>Your name <span class="req">*</span></h2>
 <input type="text" id="name" autocomplete="name">
 <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 </section>
@@ -101,6 +94,8 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx1Id0XsAZr_7Y5GaHxlwk
 const MAX = 30 * 1024 * 1024;
 const $ = id => document.getElementById(id);
 let picked = [];
+const q = new URLSearchParams(location.search);
+if (q.get('v')) $('version').value = q.get('v') + (q.get('seed') ? ' (seed ' + q.get('seed') + ')' : '');
 
 document.querySelectorAll('.kind input').forEach(box => box.addEventListener('change', () => {
   const kind = box.closest('.kind');
@@ -144,6 +139,7 @@ $('f').addEventListener('submit', async e => {
   if (!Object.keys(notes).length) return say('Tick at least one box.', true);
   if (Object.values(notes).some(t => !t)) return say('Add a few words under each ticked box.', true);
   if (!$('version').value.trim()) return say('Add the game version.', true);
+  if (!$('name').value.trim()) return say('Add your name.', true);
   if (picked.some(f => f.size > MAX)) return say('Remove the files over 30 MB.', true);
 
   $('send').disabled = true;
@@ -154,7 +150,7 @@ $('f').addEventListener('submit', async e => {
       files.push((await post({ action: 'file', name: f.name, type: f.type, data: await base64(f), website: $('website').value })).url);
     }
     say('Sending…');
-    await post({ action: 'note', notes, doing: $('doing').value.trim(), version: $('version').value.trim(), name: $('name').value.trim(), files, website: $('website').value });
+    await post({ action: 'note', notes, version: $('version').value.trim(), name: $('name').value.trim(), files, website: $('website').value });
     $('f').style.display = 'none'; $('done').style.display = 'block'; say('');
   } catch (err) {
     say('Not sent: ' + err.message + '. Try again.', true);
