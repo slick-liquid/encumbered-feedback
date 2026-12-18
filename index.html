@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encumbered playtest notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15100b;--card:#221a12;--line:#3d3022;--paper:#f1e4c3;--mute:#b8a47d;--amber:#e0a030;--wax:#d0545f;--field:#18120c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#2a1f14 0,var(--bg) 60%) fixed;color:var(--paper);font:19px/1.5 "EB Garamond",Georgia,serif}
+main{max-width:640px;margin:auto;padding:40px 18px 80px}
+h1{font-weight:600;font-size:42px;line-height:1.05;margin:0 0 6px;letter-spacing:.01em}
+h1 small{display:block;font-size:20px;font-weight:400;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.lede{color:var(--mute);margin:0 0 28px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 16px}
+h2{font-size:22px;font-weight:600;margin:0 0 4px}
+.help{color:var(--mute);font-size:16px;margin:0 0 12px}
+.req{color:var(--amber)}
+.kind{border-top:1px solid var(--line);padding:12px 0 4px}
+.kind:first-of-type{border-top:0}
+.kind label{display:flex;gap:12px;align-items:center;cursor:pointer;font-size:20px}
+input[type=checkbox]{appearance:none;width:24px;height:24px;flex:none;border:2px solid var(--mute);border-radius:5px;background:var(--field);display:grid;place-content:center;cursor:pointer}
+input[type=checkbox]:checked{border-color:var(--amber);background:var(--amber)}
+input[type=checkbox]:checked::after{content:"";width:12px;height:7px;border:solid var(--bg);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.kind textarea{display:none;margin:10px 0 6px}
+.kind.on textarea{display:block}
+textarea,input[type=text]{width:100%;font:inherit;font-size:18px;color:var(--paper);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible,.drop:focus-within{outline:2px solid var(--amber);outline-offset:2px}
+::placeholder{color:#7d6d52}
+.drop{display:block;border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--mute);cursor:pointer}
+.drop:hover{border-color:var(--amber);color:var(--paper)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+#files{list-style:none;padding:0;margin:10px 0 0;font-size:16px}
+#files li{display:flex;gap:10px;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+#files button{background:none;border:0;color:var(--mute);font:inherit;font-size:15px;cursor:pointer;text-decoration:underline}
+#files .bad{color:var(--wax)}
+.hp{position:absolute;left:-9999px}
+.send{width:100%;font:inherit;font-size:22px;font-weight:600;color:var(--bg);background:var(--amber);border:0;border-radius:10px;padding:14px;cursor:pointer}
+.send:disabled{opacity:.6;cursor:wait}
+#status{min-height:1.5em;margin:12px 0 0;text-align:center;color:var(--mute)}
+#status.err{color:var(--wax)}
+#done{display:none;text-align:center;padding:40px 0}
+#done h2{font-size:30px}
+#done button{margin-top:16px;font:inherit;color:var(--amber);background:none;border:1px solid var(--amber);border-radius:8px;padding:8px 18px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<form id="f" novalidate>
+<h1><small>Playtest notes</small>Encumbered</h1>
+<p class="lede">Tell us what happened. Tick everything that fits.</p>
+
+<section>
+<h2>What's this about? <span class="req">*</span></h2>
+<div class="kind"><label><input type="checkbox" value="Broke">Something broke</label><textarea placeholder="What broke, and what did you expect?"></textarea></div>
+<div class="kind"><label><input type="checkbox" value="Stuck or lost">I got stuck or lost</label><textarea placeholder="Where, and what were you trying to do?"></textarea></div>
+<div class="kind"><label><input type="checkbox" value="Felt off">Something felt off</label><textarea placeholder="Controls, physics, pacing: what felt off?"></textarea></div>
+<div class="kind"><label><input type="checkbox" value="Slow">It ran slowly or stuttered</label><textarea placeholder="Where, and roughly when?"></textarea></div>
+<div class="kind"><label><input type="checkbox" value="Loved">I loved something</label><textarea placeholder="What was it?"></textarea></div>
+<div class="kind"><label><input type="checkbox" value="Idea">I have an idea</label><textarea placeholder="Tell us."></textarea></div>
+</section>
+
+<section>
+<h2>What were you doing just before?</h2>
+<p class="help">Where you were and what you clicked or pressed.</p>
+<textarea id="doing"></textarea>
+</section>
+
+<section>
+<h2>Screenshots or clips</h2>
+<p class="help">Up to 30 MB each.</p>
+<label class="drop"><input type="file" id="pick" multiple accept="image/*,video/*">Drop files here or click to choose</label>
+<ul id="files"></ul>
+</section>
+
+<section>
+<h2>Game version <span class="req">*</span></h2>
+<p class="help">The number beside Patch notes on the main menu, for example v0.1.1.</p>
+<input type="text" id="version" autocomplete="off">
+</section>
+
+<section>
+<h2>Your name</h2>
+<p class="help">Leave blank to stay anonymous.</p>
+<input type="text" id="name" autocomplete="name">
+<input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+</section>
+
+<button class="send" id="send">Send</button>
+<p id="status" role="status"></p>
+</form>
+
+<div id="done"><h2>Thanks. Every note gets read.</h2><button id="again">Send another</button></div>
+</main>
+
+<script>
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx1Id0XsAZr_7Y5GaHxlwkB4DFNCt_HfTqo-iuyRZlFYq9ZTQhoRBFRdwWwfijrBwI7/exec';
+const MAX = 30 * 1024 * 1024;
+const $ = id => document.getElementById(id);
+let picked = [];
+
+document.querySelectorAll('.kind input').forEach(box => box.addEventListener('change', () => {
+  const kind = box.closest('.kind');
+  kind.classList.toggle('on', box.checked);
+  if (box.checked) kind.querySelector('textarea').focus();
+}));
+
+function mb(n) { return (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + ' MB'; }
+function listFiles() {
+  $('files').innerHTML = '';
+  picked.forEach((f, i) => {
+    const li = document.createElement('li');
+    const big = f.size > MAX;
+    li.innerHTML = `<span class="${big ? 'bad' : ''}"></span><button type="button">Remove</button>`;
+    li.firstChild.textContent = f.name + ' · ' + mb(f.size) + (big ? ' · too large' : '');
+    li.lastChild.onclick = () => { picked.splice(i, 1); listFiles(); };
+    $('files').append(li);
+  });
+}
+function add(list) { picked.push(...list); listFiles(); }
+$('pick').addEventListener('change', e => { add(e.target.files); e.target.value = ''; });
+const drop = document.querySelector('.drop');
+drop.addEventListener('dragover', e => e.preventDefault());
+drop.addEventListener('drop', e => { e.preventDefault(); add(e.dataTransfer.files); });
+
+async function post(body) {
+  const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Not saved');
+  return j;
+}
+const base64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+
+function say(t, err) { $('status').textContent = t; $('status').className = err ? 'err' : ''; }
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const notes = {};
+  for (const box of document.querySelectorAll('.kind input:checked'))
+    notes[box.value] = box.closest('.kind').querySelector('textarea').value.trim();
+  if (!Object.keys(notes).length) return say('Tick at least one box.', true);
+  if (Object.values(notes).some(t => !t)) return say('Add a few words under each ticked box.', true);
+  if (!$('version').value.trim()) return say('Add the game version.', true);
+  if (picked.some(f => f.size > MAX)) return say('Remove the files over 30 MB.', true);
+
+  $('send').disabled = true;
+  try {
+    const files = [];
+    for (const [i, f] of picked.entries()) {
+      say(`Uploading ${i + 1} of ${picked.length}…`);
+      files.push((await post({ action: 'file', name: f.name, type: f.type, data: await base64(f), website: $('website').value })).url);
+    }
+    say('Sending…');
+    await post({ action: 'note', notes, doing: $('doing').value.trim(), version: $('version').value.trim(), name: $('name').value.trim(), files, website: $('website').value });
+    $('f').style.display = 'none'; $('done').style.display = 'block'; say('');
+  } catch (err) {
+    say('Not sent: ' + err.message + '. Try again.', true);
+  } finally { $('send').disabled = false; }
+});
+
+$('again').onclick = () => {
+  $('f').reset(); picked = []; listFiles();
+  document.querySelectorAll('.kind').forEach(k => k.classList.remove('on'));
+  $('done').style.display = 'none'; $('f').style.display = '';
+  window.scrollTo(0, 0);
+};
+</script>
+</body>
+</html>
